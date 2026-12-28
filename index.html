@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#11100f" />
+<meta name="description" content="Yashas S — AI Engineer in the making. Explore projects, skills, education and experiments through an interactive terminal." />
+<title>Yashas S — AI Engineer Portfolio</title>
+<style>
+:root{
+  --bg:#11100f;--panel:#191816;--panel2:#211f1c;--paper:#e9e6df;--muted:#9b978f;
+  --line:rgba(233,230,223,.16);--brown:#9a8068;--brown2:#c1a58a;--white:#f7f5f0;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--paper);font-family:var(--sans);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;z-index:5;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:min(1180px,calc(100% - 44px));margin:auto}
+.topbar{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:10}
+.brand{font:700 13px var(--mono);letter-spacing:.13em;text-transform:uppercase}
+.brand span{color:var(--brown2)}
+.toplinks{display:flex;gap:26px;color:#aaa69e;font:11px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.toplinks a:hover{color:var(--white)}
+.hero{padding:64px 0 42px;position:relative}
+.kicker{font:italic 500 clamp(16px,1.6vw,20px)/1.3 "Palatino Linotype","Book Antiqua",Georgia,serif;letter-spacing:.015em;color:var(--paper);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.kicker:before{content:"";width:38px;height:1px;background:linear-gradient(90deg,var(--brown2),rgba(193,165,138,.25))}
+.kicker span{color:var(--brown2)}
+h1{font-size:clamp(52px,9.5vw,126px);line-height:.88;letter-spacing:-.085em;margin:24px 0 24px;font-weight:760;max-width:1000px}
+h1 .outline{color:transparent;-webkit-text-stroke:1px rgba(233,230,223,.64)}
+.hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:25px}
+.intro{font-size:15px;line-height:1.7;color:#b7b2a9;max-width:440px}
+.intro strong{color:var(--paper);font-weight:550}
+.stage{padding:24px 0 84px}
+.laptop{width:min(940px,88%);margin:0 auto;position:relative}
+.device{position:relative;border-radius:22px 22px 6px 6px;padding:18px 16px 26px;background:linear-gradient(160deg,#2c2925 0%,#141311 35%,#0b0b0a 100%);border:1.5px solid #595249;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 2px #0b0b0a,0 30px 70px rgba(0,0,0,.55)}
+.device:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:118px;height:14px;background:#0b0b0a;border-radius:0 0 10px 10px;border:1px solid rgba(255,255,255,.06);border-top:0;z-index:3}
+.device:after{content:"";position:absolute;top:4px;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#4a6988,#0b1017 65%);box-shadow:0 0 0 1.5px #1d1c1a,14px 0 0 -1.5px #223528;z-index:4}
+.lid-chin{position:absolute;bottom:7px;left:0;right:0;text-align:center;font:8px var(--mono);letter-spacing:.28em;color:rgba(233,230,223,.26);pointer-events:none}
+.screen{background:#0d0d0c;color:#d4d0c8;height:480px;border-radius:8px 8px 3px 3px;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.screen:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background:linear-gradient(125deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,.02) 32%,transparent 50%)}
+.screen-tabs{margin-left:auto;display:flex;gap:6px}
+.screen-tab{border:1px solid #302d29;background:transparent;color:#817b72;padding:4px 9px;font:9px var(--mono);text-transform:uppercase;letter-spacing:.08em;cursor:pointer;border-radius:3px;transition:.2s}
+.screen-tab:hover{color:#e9e6df;border-color:#5b5349}
+.screen-tab.active{background:#211f1c;color:#f1eee8;border-color:#8c735e}
+[hidden]{display:none!important}
+.overview-view{flex:1;min-height:0;overflow-y:auto;background:#e9e6df;color:#171614;padding:22px 28px 20px;display:flex;flex-direction:column;justify-content:space-between}
+.screen-top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(20,19,17,.3);padding-bottom:13px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.1em}
+.screen-top .name{font:800 clamp(20px,3vw,36px) var(--sans);letter-spacing:-.06em}
+.screen-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;padding:22px 0;align-items:center}
+.screen-title{font-size:clamp(30px,4.2vw,56px);line-height:.92;letter-spacing:-.075em;font-weight:750;margin:0 0 18px}
+.screen-title span{color:#8b725d}
+.screen-copy{font-size:13px;line-height:1.7;color:#5d5952;max-width:420px}
+.screen-actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.btn{border:1px solid #26231f;padding:12px 17px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.08em;background:#1d1b18;color:#f0ede6;cursor:pointer;transition:.2s}
+.btn:hover{background:#8c735e;border-color:#8c735e}
+.btn.light{background:transparent;color:#24211e}
+.btn.light:hover{color:white}
+.profile-card{height:255px;background:#24221f;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:18px;border:1px solid rgba(20,19,17,.16)}
+.profile-card:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 48%,rgba(17,16,15,.85) 100%)}
+.profile-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block}
+.profile-caption{position:relative;z-index:2;margin-left:auto;color:#f1eee8;font:9px var(--mono);text-align:right;line-height:1.6}
+.screen-foot{border-top:1px solid rgba(20,19,17,.3);padding-top:14px;display:flex;justify-content:space-between;gap:15px;font:10px var(--mono);text-transform:uppercase;color:#5c574f}
+.laptop-hinge{width:84%;height:9px;margin:-1px auto 0;background:linear-gradient(180deg,#090908 0%,#3a3631 45%,#1a1816 80%,#090908 100%);border-radius:0 0 4px 4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);position:relative;z-index:2}
+.laptop-deck-wrap{--deck-h:clamp(108px,15.5vw,186px);perspective:1100px;position:relative;z-index:1;margin-bottom:calc(var(--deck-h) * -0.32)}
+.laptop-deck{height:var(--deck-h);transform-origin:top center;transform:rotateX(58deg);transform-style:preserve-3d;background:linear-gradient(180deg,#252320 0%,#332f2b 55%,#443f39 100%);border-radius:4px;border:1px solid rgba(255,255,255,.1);border-top-color:#151412;box-shadow:inset 0 2px 6px rgba(0,0,0,.5),inset 0 -1px 0 rgba(255,255,255,.15);padding:8px 8% 10px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.deck-top{display:grid;grid-template-columns:6% 1fr 6%;gap:2.5%;height:58%;align-items:stretch}
+.speaker{border-radius:3px;background:repeating-linear-gradient(0deg,rgba(10,9,8,.75) 0 1.5px,transparent 1.5px 3.5px),repeating-linear-gradient(90deg,rgba(10,9,8,.5) 0 1.5px,transparent 1.5px 3.5px);opacity:.65}
+.keyboard{background:#11100f;border-radius:5px;padding:4px 5px;box-shadow:inset 0 2px 5px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.08);display:flex;flex-direction:column;gap:2.5px}
+.key-row{flex:1;display:flex;gap:2.5px}
+.key-row i{flex:1;display:block;border-radius:2px;background:linear-gradient(180deg,#262421,#191816);box-shadow:inset 0 .5px 0 rgba(255,255,255,.1),0 1px 0 rgba(0,0,0,.8)}
+.key-row i.w15{flex:1.5}
+.key-row i.w2{flex:2}
+.key-row i.space{flex:6}
+.trackpad{width:34%;height:34%;margin:0 auto;border-radius:6px;background:linear-gradient(180deg,#2b2824,#24211e);border:1px solid rgba(0,0,0,.45);box-shadow:inset 0 1px 3px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.12)}
+.laptop-base{position:absolute;top:100%;left:-1px;right:-1px;height:16px;transform-origin:top center;transform:rotateX(-58deg);background:linear-gradient(180deg,#6e685f 0%,#3c3833 45%,#181715 100%);border-radius:0 0 10px 10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 24px 40px rgba(0,0,0,.75)}
+.laptop-base:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:15%;height:6px;background:linear-gradient(180deg,#161513,#2f2c28);border-radius:0 0 6px 6px;box-shadow:inset 0 -1px 0 rgba(255,255,255,.14)}
+.laptop-base:after{content:"";position:absolute;left:4%;right:4%;bottom:-10px;height:12px;background:radial-gradient(ellipse at center,rgba(0,0,0,.65) 0%,transparent 72%);pointer-events:none}
+.section{padding:72px 0;border-top:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:30px;gap:20px}
+.label{font:10px var(--mono);letter-spacing:.16em;color:var(--brown2);text-transform:uppercase}
+h2{font-size:clamp(32px,5vw,58px);letter-spacing:-.065em;line-height:.95;margin:12px 0 0}
+.section-note{font:10px/1.7 var(--mono);color:#827d74;text-align:right;max-width:220px}
+.terminal-shell{flex:1;min-height:0;display:flex;flex-direction:column;background:#0d0d0c}
+.terminal-bar{height:40px;flex-shrink:0;border-bottom:1px solid #302d29;background:#141311;display:flex;align-items:center;padding:0 20px;gap:7px;color:#817b72;font:10px var(--mono)}
+.terminal-body{flex:1;min-height:0;padding:22px 24px 18px;font:12px/1.8 var(--mono);overflow-y:auto;color:#d4d0c8}
+.terminal-welcome{color:#a99b8b;margin-bottom:12px}
+.output{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 14px;color:#c5c0b7}
+.promptline{display:flex;align-items:center;gap:9px}
+.prompt{color:#b99b7c;white-space:nowrap}
+#commandInput{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#f1eee8;font:12px var(--mono);caret-color:#c1a58a}
+.terminal-hint{flex-shrink:0;border-top:1px solid #292723;padding:11px 20px;color:#777168;font:9px var(--mono);display:flex;justify-content:space-between;gap:10px}
+.cmd{color:#c7a98b}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{border:1px solid var(--line);background:linear-gradient(145deg,#1c1a17,#141311);padding:23px;min-height:190px;transition:.25s}
+.card:hover{border-color:#92775f;transform:translateY(-3px)}
+.card-num{font:10px var(--mono);color:var(--brown2)}
+.card h3{font-size:21px;letter-spacing:-.04em;margin:28px 0 9px}
+.card p{font-size:12px;line-height:1.65;color:#a9a49b;margin:0}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
+.tag{border:1px solid #494239;color:#c3b8aa;padding:5px 8px;font:9px var(--mono)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.about-grid{display:grid;grid-template-columns:260px 1fr 1fr;gap:12px;align-items:stretch}
+.portrait-panel{border:1px solid var(--line);padding:12px;background:#171613;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.portrait-frame{flex:1;min-height:240px;overflow:hidden;background:#24221f;border:1px solid rgba(233,230,223,.08)}
+.portrait-frame img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 15%;filter:contrast(1.03) saturate(.94)}
+.portrait-meta{display:flex;justify-content:space-between;font:9px var(--mono);color:#8f897f;letter-spacing:.08em;text-transform:uppercase}
+.info-panel{border:1px solid var(--line);padding:25px;background:#171613}
+.info-panel h3{font-size:17px;margin:0 0 18px;letter-spacing:-.03em}
+.info-row{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-top:1px solid var(--line);font-size:12px}
+.info-row span:first-child{color:#8f897f}
+.info-row span:last-child{text-align:right;color:#e1ddd5}
+.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.skill{border:1px solid var(--line);padding:16px;background:#171613}
+.skill b{display:block;font-size:12px;margin-bottom:7px}
+.skill small{font:9px var(--mono);color:#958e84}
+.timeline{border-left:1px solid #665746;margin-left:8px;padding-left:24px}
+.timeline-item{position:relative;padding:0 0 26px}
+.timeline-item:before{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#b69a7e;left:-28px;top:5px}
+.timeline-item h3{font-size:16px;margin:0 0 6px}
+.timeline-item p{font-size:12px;line-height:1.7;color:#aaa49b;margin:0}
+.contact-box{background:#e8e4dc;color:#171614;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.contact-box h2{font-size:clamp(30px,4vw,50px);max-width:600px}
+.contact-box p{font:10px/1.7 var(--mono);color:#625c53}
+.contact-box .btn{background:#1b1916;color:#f4f0e9;border-color:#1b1916}
+.contact-box .btn.light{background:transparent;color:#24211e;border-color:#26231f}
+.contact-box .btn.light:hover{background:#8c735e;border-color:#8c735e;color:#f4f0e9}
+.contact-actions{display:flex;gap:10px;flex-wrap:wrap}
+.resume-panel{border:1px solid var(--line);background:linear-gradient(145deg,#1c1a17,#141311);padding:28px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.resume-panel h3{font-size:21px;letter-spacing:-.04em;margin:10px 0 8px}
+.resume-panel p{font-size:12px;line-height:1.65;color:#a9a49b;margin:0;max-width:560px}
+.resume-actions{display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0}
+.btn.cream{background:#e8e4dc;color:#171614;border-color:#e8e4dc}
+.btn.cream:hover{background:var(--brown2);border-color:var(--brown2);color:#171614}
+.btn.dark-ghost{background:transparent;color:var(--paper);border-color:var(--line)}
+.btn.dark-ghost:hover{border-color:var(--brown2);background:rgba(193,165,138,.12)}
+footer{padding:25px 0 35px;display:flex;justify-content:space-between;gap:15px;color:#777168;font:9px var(--mono);text-transform:uppercase;letter-spacing:.07em}
+.toast{position:fixed;bottom:20px;right:20px;background:#e8e4dc;color:#171614;padding:12px 16px;font:10px var(--mono);z-index:20;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:960px){.about-grid{grid-template-columns:1fr}.portrait-frame{max-height:380px}}
+@media(max-width:760px){
+ .toplinks{display:none}.hero{padding-top:48px}.hero-bottom{align-items:flex-start;flex-direction:column}
+ .screen{height:380px}.overview-view{padding:18px}.terminal-body{padding:16px;font-size:11px}.terminal-hint{padding:9px 14px;font-size:8px}.screen-grid{grid-template-columns:1fr;gap:22px;padding:20px 0}.profile-card{height:175px}
+ .device{padding:12px 10px 18px;border-radius:16px 16px 4px 4px}.device:before{width:76px;height:10px}.device:after{top:2.5px;width:4px;height:4px;box-shadow:0 0 0 1px #1d1c1a,10px 0 0 -1px #223528}
+ .lid-chin{font-size:6.5px;bottom:4px}.laptop-hinge{height:6px}
+ .laptop-deck-wrap{--deck-h:clamp(84px,21vw,120px)}.laptop-deck{padding:5px 6% 7px}.keyboard{padding:2.5px;gap:1.5px}.key-row{gap:1.5px}.laptop-base{height:11px}
+ .screen-foot{font-size:8px}.cards{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}.skill-grid{grid-template-columns:repeat(2,1fr)}
+ .section{padding:54px 0}.section-head{align-items:flex-start;flex-direction:column}.section-note{text-align:left}
+ .contact-box{align-items:flex-start;flex-direction:column}.resume-panel{align-items:flex-start;flex-direction:column}footer{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header class="wrap topbar">
+  <a class="brand" href="#home">YS<span>_</span> / PORTFOLIO</a>
+  <nav class="toplinks"><a href="#work">Work</a><a href="#skills">Capabilities</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main>
+<section class="wrap hero" id="home">
+  <div class="kicker">Think in systems. <span>Build with intelligence.</span></div>
+  <h1>AI ENGINEER<br><span class="outline">IN THE MAKING.</span></h1>
+  <div class="hero-bottom">
+    <p class="intro">I’m <strong>Yashas S</strong> — a Computer Science & Engineering student interested in building thoughtful products at the intersection of <strong>AI, software and real-world problem solving.</strong></p>
+  </div>
+</section>
+
+<section class="wrap stage" id="terminal" aria-label="Interactive terminal preview">
+ <div class="laptop">
+  <div class="device">
+   <div class="screen">
+    <div class="terminal-bar">
+     <span class="terminal-title">yashas@portfolio: ~</span>
+     <div class="screen-tabs" role="tablist" aria-label="Laptop screen view">
+      <button type="button" class="screen-tab active" data-view="terminal">Terminal</button>
+      <button type="button" class="screen-tab" data-view="overview">Overview</button>
+     </div>
+    </div>
+    <div class="terminal-shell" id="terminalView">
+     <div class="terminal-body" id="terminalBody" aria-live="polite">
+      <div class="terminal-welcome">Welcome to YS / PORTFOLIO TERMINAL v1.0<br>Type <span class="cmd">help</span> to see available commands. Try <span class="cmd">about</span>, <span class="cmd">projects</span> or <span class="cmd">whoami</span>.</div>
+      <div class="promptline"><span class="prompt">visitor@ys:~$</span><input id="commandInput" type="text" autocomplete="off" spellcheck="false" aria-label="Type a portfolio command" placeholder="type a command and press enter..." /></div>
+     </div>
+     <div class="terminal-hint"><span>↑ / ↓ HISTORY</span><span>TYPE HELP FOR COMMANDS</span><span>ENTER ↵</span></div>
+    </div>
+    <div class="overview-view" id="overviewView" hidden>
+     <div class="screen-top"><span class="name">YASHAS S</span></div>
+     <div class="screen-grid">
+      <div>
+       <div class="label" style="color:#76614d">Computer Science · Product builder</div>
+       <h2 class="screen-title">Curious by<br>nature. <span>Builder</span><br>by choice.</h2>
+       <p class="screen-copy">Exploring intelligent systems, useful interfaces and software that makes complex things feel simple.</p>
+       <div class="screen-actions">
+        <a class="btn" href="#work">Explore projects ↗</a>
+        <button class="btn light" type="button" data-view="terminal">Open terminal ↗</button>
+       </div>
+      </div>
+      <div class="profile-card"><img class="profile-photo" src="yashas.jpg" alt="Portrait of Yashas S" /><div class="profile-caption">YASHAS S<br>AI ENGINEER / IN PROGRESS</div></div>
+     </div>
+     <div class="screen-foot"><span>DESIGN / ENGINEERING / INTELLIGENCE</span><span>SCROLL TO DISCOVER — 2026</span></div>
+    </div>
+   </div>
+   <div class="lid-chin">YASHAS S</div>
+  </div>
+  <div class="laptop-hinge" aria-hidden="true"></div>
+  <div class="laptop-deck-wrap" aria-hidden="true">
+   <div class="laptop-deck">
+    <div class="deck-top">
+     <div class="speaker"></div>
+     <div class="keyboard">
+      <div class="key-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="w15"></i></div>
+      <div class="key-row"><i class="w15"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="key-row"><i class="w2"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="w2"></i></div>
+      <div class="key-row"><i class="w2"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="w2"></i></div>
+      <div class="key-row"><i></i><i></i><i></i><i class="space"></i><i></i><i></i><i></i><i></i></div>
+     </div>
+     <div class="speaker"></div>
+    </div>
+    <div class="trackpad"></div>
+    <div class="laptop-base"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="wrap section" id="work">
+ <div class="section-head"><div><div class="label">01 / Selected explorations</div><h2>Projects & experiments.</h2></div><div class="section-note">A selection of concepts and builds across AI, fintech, health and software.</div></div>
+ <div class="cards">
+  <article class="card"><div class="card-num">PROJECT / 001</div><h3>ClinIQ</h3><p>AI-assisted patient intake and clinical workflow concept, exploring document digitisation, conversational history and multilingual voice interaction.</p><div class="tags"><span class="tag">AI / ML</span><span class="tag">RAG</span><span class="tag">Healthcare</span></div></article>
+  <article class="card"><div class="card-num">PROJECT / 002</div><h3>FinX</h3><p>Personal finance assistant concept focused on helping users explore financial products, compare options and understand money decisions.</p><div class="tags"><span class="tag">Fintech</span><span class="tag">AI</span><span class="tag">Product</span></div></article>
+  <article class="card"><div class="card-num">PROJECT / 003</div><h3>Ledger.AI</h3><p>An AI CFO platform concept for MSMEs, designed to make business finance workflows more accessible and actionable.</p><div class="tags"><span class="tag">AI Agent</span><span class="tag">MSME</span><span class="tag">Fintech</span></div></article>
+  <article class="card"><div class="card-num">PROJECT / 004</div><h3>Naya Setu</h3><p>Smart courtroom management software concept focused on improving the organisation of courtroom processes.</p><div class="tags"><span class="tag">Software</span><span class="tag">Civic Tech</span></div></article>
+  <article class="card"><div class="card-num">PROJECT / 005</div><h3>RootSense</h3><p>Smart agriculture and farm intelligence platform concept combining software with sensor-based field insights.</p><div class="tags"><span class="tag">AgriTech</span><span class="tag">IoT</span><span class="tag">AI</span></div></article>
+  <article class="card"><div class="card-num">PROJECT / 006</div><h3>Pixel Pulse</h3><p>A digital publication idea covering technology, AI, current affairs, geopolitics, history and science.</p><div class="tags"><span class="tag">Media</span><span class="tag">Technology</span></div></article>
+ </div>
+</section>
+
+<section class="wrap section" id="skills">
+ <div class="section-head"><div><div class="label">02 / Toolkit</div><h2>Tools I work with.</h2></div><div class="section-note">A growing toolkit. Always learning, always iterating.</div></div>
+ <div class="skill-grid">
+  <div class="skill"><b>Python</b><small>LANGUAGE</small></div><div class="skill"><b>C</b><small>LANGUAGE</small></div><div class="skill"><b>JavaScript</b><small>LANGUAGE</small></div><div class="skill"><b>React</b><small>FRONTEND</small></div>
+  <div class="skill"><b>Node.js</b><small>BACKEND</small></div><div class="skill"><b>Firebase</b><small>PLATFORM · LEARNING</small></div><div class="skill"><b>Git & GitHub</b><small>VERSION CONTROL</small></div><div class="skill"><b>Figma</b><small>UI / UX · LEARNING</small></div>
+  <div class="skill"><b>VS Code</b><small>DEVELOPMENT</small></div><div class="skill"><b>Vercel</b><small>DEPLOYMENT</small></div><div class="skill"><b>AI / ML</b><small>FOCUS AREA</small></div><div class="skill"><b>UI / UX</b><small>PRODUCT DESIGN</small></div>
+ </div>
+</section>
+
+<section class="wrap section" id="about">
+ <div class="section-head"><div><div class="label">03 / The person behind the screen</div><h2>Curiosity is the engine.</h2></div><div class="section-note">A little context beyond the code.</div></div>
+ <div class="about-grid">
+  <div class="portrait-panel">
+   <div class="portrait-frame"><img src="yashas.jpg" alt="Portrait of Yashas S" /></div>
+   <div class="portrait-meta"><span>YASHAS S</span><span>TUMAKURU, IN</span></div>
+  </div>
+  <div class="info-panel"><h3>Profile</h3>
+   <div class="info-row"><span>Name</span><span>Yashas S</span></div>
+   <div class="info-row"><span>Focus</span><span>AI Engineer</span></div>
+   <div class="info-row"><span>Education</span><span>BE · Computer Science & Engineering</span></div>
+   <div class="info-row"><span>Institution</span><span>Sri Siddhartha Institute of Technology</span></div>
+   <div class="info-row"><span>Location</span><span>Tumakuru, Karnataka, India</span></div>
+  </div>
+  <div class="info-panel"><h3>Beyond engineering</h3>
+   <div class="info-row"><span>Interests</span><span>AI / ML · Fintech · Cybersecurity</span></div>
+   <div class="info-row"><span>Exploring</span><span>Quantum Computing</span></div>
+   <div class="info-row"><span>Creative practice</span><span>UI / UX · Science communication</span></div>
+   <div class="info-row"><span>Music</span><span>Carnatic violin</span></div>
+   <div class="info-row"><span>Community</span><span>Code & Co · Coding club</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="wrap section" id="journey">
+ <div class="section-head"><div><div class="label">04 / Journey</div><h2>Learning in public.</h2></div><div class="section-note">The path is a work in progress — and that's the point.</div></div>
+ <div class="two-col">
+  <div class="info-panel"><h3>Education</h3><div class="timeline">
+   <div class="timeline-item"><h3>BE — Computer Science & Engineering</h3><p>Sri Siddhartha Institute of Technology, Tumakuru.<br>Building foundations in computer science while exploring AI and product development.</p></div>
+  </div></div>
+  <div class="info-panel"><h3>Highlights</h3><div class="timeline">
+   <div class="timeline-item"><h3>Hackathons</h3><p>Won 2 hackathons and participated in 5, gaining experience in collaborative problem-solving and rapid prototyping.</p></div>
+   <div class="timeline-item"><h3>IEEE Samarthya</h3><p>Volunteered at the college event in April 2026.</p></div>
+   <div class="timeline-item"><h3>Code & Co</h3><p>Contributing to a student coding community at college.</p></div>
+  </div></div>
+ </div>
+</section>
+
+<section class="wrap section" id="resume">
+ <div class="section-head"><div><div class="label">05 / Curriculum vitae</div><h2>Download my resume.</h2></div><div class="section-note">Education, projects, toolkit and highlights in one document.</div></div>
+ <div class="resume-panel">
+  <div>
+   <div class="card-num">PDF · YASHAS S — RESUME</div>
+   <h3>Full profile &amp; technical background.</h3>
+   <p>BE Computer Science &amp; Engineering (2025–2029 · SGPA: 8.39) · Sri Siddhartha Institute of Technology · Generative AI, RAG, LangChain, MCP Servers &amp; 2x Hackathon Winner.</p>
+  </div>
+  <div class="resume-actions">
+   <a class="btn cream" href="resume.pdf" download="Yashas_S_Resume.pdf">Download resume ↓</a>
+   <a class="btn dark-ghost" href="resume.pdf" target="_blank" rel="noopener noreferrer">Preview PDF ↗</a>
+  </div>
+ </div>
+</section>
+
+<section class="wrap section" id="contact">
+ <div class="contact-box">
+  <div><div class="label" style="color:#806a55">06 / Open channel</div><h2>Have an idea worth building?</h2><p>For collaborations, projects and conversations about AI & software.</p></div>
+  <div class="contact-actions">
+   <a class="btn" href="mailto:syashas150506@gmail.com" id="emailButton">Get in touch ↗</a>
+   <a class="btn light" href="https://www.linkedin.com/in/yashas-s-b85340383" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+   <a class="btn light" href="https://github.com/syashas150506-a11y" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="wrap"><span>© 2026 YASHAS S / PORTFOLIO</span><span>BUILT WITH CURIOSITY & CODE</span><a href="#home">BACK TO TOP ↑</a></footer>
+<div class="toast" id="toast">Command copied.</div>
+<script>
+const commands = {
+ help: `AVAILABLE COMMANDS\n  help       Show this command list\n  whoami     A quick introduction\n  about      Background and interests\n  skills     Technical toolkit\n  projects   Selected projects and concepts\n  education  Academic background\n  achievements  Hackathon and community highlights\n  interests  What I enjoy exploring\n  resume     Download resume details\n  contact    How to get in touch\n  clear      Clear the terminal\n  date       Show portfolio date\n\nTIP: Use ↑ and ↓ to revisit previous commands.`,
+ whoami: `YASHAS S\nComputer Science & Engineering student based in Tumakuru, India.\nAspiring AI Engineer interested in building useful products with AI, software and thoughtful design.`,
+ about: `ABOUT\nI'm Yashas, a CSE student at Sri Siddhartha Institute of Technology.\nMy current direction is AI engineering and product development.\nI enjoy exploring AI/ML, fintech, cybersecurity, quantum computing and UI/UX.\nOutside tech: Carnatic violin and science communication.`,
+ skills: `TECHNICAL TOOLKIT\nLanguages      Python · C · JavaScript\nFrontend       React\nBackend        Node.js\nPlatforms      Firebase (learning) · Vercel\nTools          Git & GitHub · Figma (learning) · VS Code\nFocus          AI/ML · UI/UX · Product development\n\nThis is a growing toolkit — not a claim of expert-level proficiency in every tool.`,
+ projects: `SELECTED PROJECTS / EXPLORATIONS\n01  ClinIQ      AI-assisted patient intake & clinical workflow concept\n02  FinX        AI-powered personal finance assistant concept\n03  Ledger.AI   AI CFO platform concept for MSMEs\n04  Naya Setu   Smart courtroom management software\n05  RootSense   Smart agriculture & farm intelligence platform\n06  Pixel Pulse Digital publication for tech, AI, science and current affairs\n\nUse the Projects section below for descriptions.`,
+ education: `EDUCATION\nBE — Computer Science & Engineering\nSri Siddhartha Institute of Technology\nTumakuru, Karnataka, India\n\nLearning focus: computer science foundations, AI/ML and software product development.`,
+ achievements: `HIGHLIGHTS\n• Won 2 hackathons\n• Participated in 5 hackathons\n• Volunteered at IEEE Samarthya (April 2026)\n• Involved in Code & Co, a college coding club\n\nEvery build is another opportunity to learn.`,
+ interests: `CURRENT INTERESTS\n• Artificial Intelligence & Machine Learning\n• Fintech and financial technology\n• Cybersecurity\n• Quantum computing\n• UI/UX and product design\n• Science communication\n• Carnatic violin`,
+ resume: `RESUME\nFile:      resume.pdf\nSummary:   BE CSE (2025-2029 · SGPA: 8.39 · SSIT) · Generative AI, RAG, LangChain, MCP Servers · 2x Hackathon Winner\n\nUse the Resume section below (#resume) to download or preview the PDF.`,
+ contact: `CONTACT\nEmail:     syashas150506@gmail.com\nLinkedIn:  https://www.linkedin.com/in/yashas-s-b85340383\nGitHub:    https://github.com/syashas150506-a11y\n\nUse the Contact section below or write directly to connect on AI, software and collaborations.`,
+ date: `PORTFOLIO BUILD: 28 DEC 2026\nSTATUS: CONTINUOUSLY EVOLVING`
+};
+const body = document.getElementById('terminalBody');
+const input = document.getElementById('commandInput');
+let history = [], historyIndex = 0;
+function addLine(command, result){
+ const prompt = document.createElement('div'); prompt.className='promptline';
+ prompt.innerHTML = `<span class="prompt">visitor@ys:~$</span><span></span>`;
+ prompt.lastElementChild.textContent = command;
+ body.insertBefore(prompt, input.parentElement);
+ if(result){
+  const out=document.createElement('div');out.className='output';out.textContent=result;
+  body.insertBefore(out,input.parentElement);
+ }
+ body.scrollTop=body.scrollHeight;
+}
+function run(raw){
+ const cmd=raw.trim().toLowerCase();
+ if(!cmd)return;
+ history.push(raw);historyIndex=history.length;
+ if(cmd==='clear'){body.querySelectorAll('.promptline:not(:last-child),.output').forEach(e=>e.remove());return;}
+ let result=commands[cmd];
+ if(!result) result=`Command not found: ${cmd}\nType "help" to view available commands.`;
+ addLine(raw,result);
+}
+input.addEventListener('keydown',e=>{
+ if(e.key==='Enter'){const v=input.value;input.value='';run(v);}
+ else if(e.key==='ArrowUp'){e.preventDefault();if(history.length){historyIndex=Math.max(0,historyIndex-1);input.value=history[historyIndex]||'';}}
+ else if(e.key==='ArrowDown'){e.preventDefault();historyIndex=Math.min(history.length,historyIndex+1);input.value=history[historyIndex]||'';}
+});
+document.querySelector('.terminal-shell').addEventListener('click',()=>input.focus());
+const terminalView=document.getElementById('terminalView');
+const overviewView=document.getElementById('overviewView');
+const tabs=document.querySelectorAll('.screen-tab');
+function setView(view){
+ const isTerm=view==='terminal';
+ terminalView.hidden=!isTerm;
+ overviewView.hidden=isTerm;
+ tabs.forEach(t=>t.classList.toggle('active',t.dataset.view===view));
+ if(isTerm) input.focus();
+}
+document.querySelectorAll('[data-view]').forEach(el=>el.addEventListener('click',()=>setView(el.dataset.view)));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{}));
+</script>
+</body>
+</html>
